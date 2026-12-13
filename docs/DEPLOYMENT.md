@@ -32,7 +32,7 @@ Coarse first-party source context already accompanies an operational quote when 
 
 A URL-prefix property for `https://critnetworking.com/` was prepared under the signed-in `critnetworking@gmail.com` account. The new homepage contains the exact public HTML verification tag returned by that property. It remains **unverified until the tag is published and Google verifies it**. Keep the pre-existing verification file too, to preserve any other authorized owner.
 
-After publication, use HTML-tag verification in the prepared property, then submit `https://critnetworking.com/sitemap.xml`. Confirm the fourteen canonical URLs are reachable. Search Console provides Google search impressions, clicks, queries and CTR; GA4 covers opted-in activity after arrival. Neither code deployment nor sitemap submission guarantees indexing or traffic.
+After publication, use HTML-tag verification in the prepared property, then submit `https://critnetworking.com/sitemap.xml`. Confirm the fifteen canonical URLs are reachable. Search Console provides Google search impressions, clicks, queries and CTR; GA4 covers opted-in activity after arrival. Neither code deployment nor sitemap submission guarantees indexing or traffic.
 
 ## Verification performed in source
 

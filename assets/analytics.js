@@ -28,6 +28,7 @@
 
     '/':'Raleigh Cabling, Wi-Fi & Home Networking | CRIT Networking',
     '/what-we-offer':'Low-Voltage Services | CRIT Networking',
+    '/network-services-raleigh':'Network Installation & Support in Raleigh | CRIT Networking',
     '/structured-cabling-raleigh':'Structured Cabling in Raleigh | CRIT Networking',
     '/security-camera-installation-raleigh':'Commercial Camera Installation in Raleigh | CRIT Networking',
     '/wifi-access-point-installation-raleigh':'Wi-Fi Access Point Installation in Raleigh | CRIT Networking',
@@ -41,34 +42,40 @@
   function publicPage(value){
     try {
       var path=new URL(value,'https://critnetworking.com').pathname;
-      if(path.endsWith('.html') && Object.hasOwn(PAGES,path.slice(0,-5)))path=path.slice(0,-5);
       if(path==='/index.html')path='/';
-      if(path==='/careers.html')path='/careers';
-      if(path==='/what-we-offer.html')path='/what-we-offer';
-      if(/^\/(?:structured-cabling-raleigh|security-camera-installation-raleigh|wifi-access-point-installation-raleigh|network-rack-installation-raleigh)\.html$/.test(path))path=path.slice(0,-5);
+      else if(path.endsWith('.html') && Object.prototype.hasOwnProperty.call(PAGES,path.slice(0,-5)))path=path.slice(0,-5);
       return Object.prototype.hasOwnProperty.call(PAGES,path)?path:null;
     }catch(_error){return null;}
   }
   function privacySignal(nav){return !!(nav && (nav.doNotTrack==='1' || nav.doNotTrack==='yes' || nav.globalPrivacyControl===true));}
+  // Both UTM sources and referrers can name a provider's subdomain. Keep only a fixed label.
+  function aiSource(value){
+    var host=value;
+    if(/^https?:\/\//.test(value)){
+      try{host=new URL(value).hostname;}catch(_error){return '';}
+    }
+    host=host.replace(/\.?\/?$/,'');
+    if(!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(host))return '';
+    return /(^|\.)(chatgpt\.com|chat\.openai\.com)$/.test(host)?'chatgpt':
+      /(^|\.)perplexity\.ai$/.test(host)?'perplexity':/(^|\.)claude\.ai$/.test(host)?'claude':
+      /(^|\.)gemini\.google\.com$/.test(host)?'gemini':/(^|\.)copilot\.microsoft\.com$/.test(host)?'copilot':'';
+  }
   function sourceFor(search,referrer,origin,approvedCampaigns){
-    var parameters=new URLSearchParams(search || ''), raw=(parameters.get('utm_source') || '').toLowerCase();
+    var parameters=new URLSearchParams(search || ''), raw=(parameters.get('utm_source') || '').trim().toLowerCase();
     var source='direct', medium='direct';
     if(raw){
-      var aliases={'chatgpt.com':'chatgpt','chat.openai.com':'chatgpt','perplexity.ai':'perplexity','claude.ai':'claude','gemini.google.com':'gemini','copilot.microsoft.com':'copilot'};
-      source=includes(SOURCES,raw)?raw:Object.prototype.hasOwnProperty.call(aliases,raw)?aliases[raw]:raw==='google_business_profile'?'google':raw==='email'?'newsletter':'other';
+      source=includes(SOURCES,raw)?raw:aiSource(raw) || (raw==='google_business_profile'?'google':raw==='email'?'newsletter':'other');
     }else if(referrer){
       try{
         var from=new URL(referrer), site=new URL(origin);
         if(from.origin!==site.origin && !((from.hostname==='www.critnetworking.com' || from.hostname==='critnetworking.com') && (site.hostname==='www.critnetworking.com' || site.hostname==='critnetworking.com'))){
           var host=from.hostname.toLowerCase();
-          source=/(^|\.)chatgpt\.com$/.test(host) || host==='chat.openai.com'?'chatgpt':
-            /(^|\.)perplexity\.ai$/.test(host)?'perplexity':/(^|\.)claude\.ai$/.test(host)?'claude':
-            host==='gemini.google.com'?'gemini':host==='copilot.microsoft.com'?'copilot':
+          source=aiSource(host) || (
             /(^|\.)google\.(com|[a-z]{2,3}|co\.[a-z]{2})$/.test(host)?'google':
             /(^|\.)bing\.com$/.test(host)?'bing':/(^|\.)duckduckgo\.com$/.test(host)?'duckduckgo':
             /(^|\.)search\.yahoo\.com$/.test(host)?'yahoo':/(^|\.)search\.brave\.com$/.test(host)?'brave':
             /(^|\.)facebook\.com$/.test(host)?'facebook':/(^|\.)instagram\.com$/.test(host)?'instagram':
-            /(^|\.)linkedin\.com$/.test(host)?'linkedin':/(^|\.)nextdoor\.com$/.test(host)?'nextdoor':/(^|\.)craigslist\.org$/.test(host)?'craigslist':/(^|\.)yelp\.com$/.test(host)?'yelp':'referral';
+            /(^|\.)linkedin\.com$/.test(host)?'linkedin':/(^|\.)nextdoor\.com$/.test(host)?'nextdoor':/(^|\.)craigslist\.org$/.test(host)?'craigslist':/(^|\.)yelp\.com$/.test(host)?'yelp':'referral');
         }
       }catch(_error){/* Unknown referrers are not stored. */}
     }

@@ -8,7 +8,7 @@ import { render } from './render-home.mjs';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const output = path.join(root, 'dist');
 const sources = [
-  'index.html', 'careers.html', 'what-we-offer.html',
+  'index.html', 'network-services-raleigh.html', 'careers.html', 'what-we-offer.html',
   'structured-cabling-raleigh.html', 'security-camera-installation-raleigh.html',
   'wifi-access-point-installation-raleigh.html', 'network-rack-installation-raleigh.html',
   'privacy.html', 'redeem.html', 'netsurvey.html', 'robots.txt', 'sitemap.xml',

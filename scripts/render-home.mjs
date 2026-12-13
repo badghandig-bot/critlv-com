@@ -105,7 +105,7 @@ ${quote(page)}
 <section class="spaced wrap pair faq"><div><p class="eyebrow">Before you book</p><h2>Common questions</h2></div>
 <div>${page.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 ${hub?'':serviceList(page)}
-<section class="area"><div class="wrap pair"><h2>Serving Wake County</h2><p>We work in Raleigh, Cary, Apex, Morrisville, Garner, Wake Forest, Holly Springs, Fuquay-Varina and Knightdale. Outside these towns? ${phone} is the best number to check your ZIP code.</p></div></section>
+<section class="area"><div class="wrap pair"><h2>Serving Wake County</h2><p>We work in Raleigh, Cary, Apex, Morrisville, Garner, Wake Forest, Holly Springs, Fuquay-Varina and Knightdale. Outside these towns? ${phone} is the best number to check your ZIP code.<br><a style="text-decoration:underline;text-underline-offset:4px" href="/network-services-raleigh">Compare home and business network services in Raleigh</a></p></div></section>
 </main>
 <footer><div class="wrap bar">${brand}<a href="mailto:critnetworking@gmail.com">critnetworking@gmail.com</a><a href="/privacy">Privacy</a><button type="button" data-crit-privacy>Analytics preferences</button><a href="#contact">Request a quote ↑</a></div></footer>
 </body></html>`;

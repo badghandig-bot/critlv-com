@@ -9,6 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const ORIGIN = 'https://critnetworking.com';
 const SERVICES = [
+  '/network-services-raleigh',
   '/residential',
   '/ethernet-installation-raleigh',
   '/home-wifi-installation',
@@ -333,5 +334,41 @@ test('each short form uses the intended service and submits only to the FieldOps
     assert.deepEqual(tags(html,'option').filter(tag=>/\bselected\b/.test(tag)).map(tag=>attribute(tag,'value')),[key]);
     assert.equal(tags(page(route),'script').filter(tag=>attribute(tag,'src')==='/assets/residential.js').length,1);
     assert.equal(tags(html,'details').length>=2,true);
+  }
+});
+
+test('the local network service is discoverable from home, commercial and residential pages without scripts', () => {
+  const local = '/network-services-raleigh';
+  for (const route of ['/', '/what-we-offer', ...SERVICES.filter(path => path !== local)]) {
+    const links = tags(visibleMarkup(page(route)), 'a').map(a => attribute(a, 'href'));
+    assert.ok(links.includes(local), route + ' links to local help');
+  }
+  const localMarkup = visibleMarkup(page(local));
+  const links = tags(localMarkup,'a').map(a => attribute(a,'href'));
+  for (const href of ['/residential#contact', '/?service=SITE_WALK#contact', 'tel:+17543480736', '/#projects']) {
+    assert.ok(links.includes(href), 'Reachable contact or portfolio route ' + href);
+  }
+  const [biz, website] = structuredData(page('/'));
+  const graph = structuredData(page(local))[0]['@graph'];
+  const service = graph.find(n=>n['@type'] === 'Service');
+  const web = graph.find(n=>n['@type'] === 'WebPage');
+  assert.equal(website.publisher['@id'], biz['@id']);
+  assert.equal(web.isPartOf['@id'], website['@id']);
+  assert.equal(web.mainEntity['@id'], service['@id']);
+  assert.equal(service.provider['@id'], biz['@id']);
+  assert.ok(biz.hasOfferCatalog.itemListElement.some(x=>x.itemOffered['@id']===service['@id']));
+  assert.deepEqual(service.areaServed, biz.areaServed);
+  for(const area of service.areaServed) assert.ok(localMarkup.includes(area.name.split(',')[0]));
+  assert.ok(links.includes(biz.hasMap));
+  assert.match(localMarkup,/network engineer/i);
+  assert.deepEqual(service.provider.openingHoursSpecification,biz.openingHoursSpecification);
+  assert.ok(pageFile(new URL(graph.find(n=>n['@type']==='ImageObject').contentUrl).pathname));
+});
+
+test('public discovery rules allow the featured search crawlers and preserve other access', () => {
+  const groups = read('robots.txt').trim().split(/\n\n+/);
+  for (const agent of ['OAI-SearchBot','PerplexityBot','Claude-SearchBot','Googlebot','Bingbot','*']) {
+    const group = groups.find(g=>g.split('\n').includes('User-agent: '+agent));
+    assert.ok(group?.split('\n').includes('Allow: /'), 'Check public search rules for '+agent);
   }
 });

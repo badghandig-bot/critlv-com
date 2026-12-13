@@ -89,3 +89,7 @@ Recognized sources include `google`, `bing`, `duckduckgo`, `yahoo`, `brave`, `ch
 - [Google: GA4 configuration fields](https://developers.google.com/analytics/devguides/collection/ga4/reference/config)
 - [Google: recommended `generate_lead` event](https://developers.google.com/analytics/devguides/collection/ga4/reference/events)
 - [Google: programmatic collection opt-out](https://developers.google.com/tag-platform/security/guides/privacy)
+
+### AI referrals
+
+Recognized ChatGPT, Claude, Perplexity, Gemini and Copilot hosts in a referrer or utm_source map to fixed source labels. A visitor can start at /network-services-raleigh and continue to a home or business quote in the same session. Existing privacy choices still apply. Traffic without a referring site or recognized campaign may appear as direct. Referrals only measure visits with available attribution and do not count mentions in AI answers.

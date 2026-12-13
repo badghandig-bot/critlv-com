@@ -13,7 +13,8 @@ The public, noindex FieldOps link is https://app.critlv.com/residential-quote. R
 ## SEO and lead reporting update
 
 - Four original service pages for Raleigh and Wake County: structured cabling, security cameras, Wi-Fi/access points, and network racks/closets.
-- Crawlable navigation, unique metadata, extensionless canonical URLs, truthful structured data, and a fourteen-page sitemap.
+- The Raleigh network services page connects on-site troubleshooting questions with home and business quotes. The service, business, project image, website and breadcrumb metadata match the visible copy.
+- Crawlable navigation, unique metadata, extensionless canonical URLs and a fifteen-page sitemap.
 - Updated homepage language reflecting owner-scoped, technician-installed and owner-reviewed projects.
 - Shared quote handling on the homepage and What We Offer, including service-page prefills, optional customer-reported source, and coarse first-touch source context.
 - Optional consented GA4 events for public page views, phone/email intent, quote interactions, and accepted quote requests. Failed or duplicate requests do not become extra leads.

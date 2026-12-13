@@ -139,6 +139,10 @@ test('AI referrals use fixed provider labels without leaking URLs or matching mi
     assert.deepEqual(result,{source,medium:'referral',campaign:''},host);
     assert.ok(!JSON.stringify(result).includes('private-'));
     assert.deepEqual(sourceFor('?utm_source='+host,'','https://critnetworking.com',APPROVED),{source,medium:'referral',campaign:''},'UTM '+host);
+    assert.deepEqual(sourceFor('','https://www.'+host+'./private','https://critnetworking.com',APPROVED),result);
+    for(const value of [' WWW.'+host.toUpperCase()+'/ ','https://www.'+host+'/chat?token=private']){
+      assert.deepEqual(sourceFor('?utm_source='+encodeURIComponent(value),'https://www.google.com/','https://critnetworking.com',APPROVED),result);
+    }
     assert.equal(sourceFor('?utm_source='+source,'','https://critnetworking.com',APPROVED).source,source);
     assert.equal(sourceFor('','https://'+host+'.unrelated.test/path','https://critnetworking.com',APPROVED).source,'referral');
     assert.equal(sourceFor('?utm_source='+host+'.unrelated.test','','https://critnetworking.com',APPROVED).source,'other');
@@ -146,6 +150,33 @@ test('AI referrals use fixed provider labels without leaking URLs or matching mi
   for(const host of ['notchatgpt.com','fakeclaude.ai','notperplexity.ai','notgemini.google.com','notcopilot.microsoft.com']){
     const source=sourceFor('','https://'+host,'https://critnetworking.com',APPROVED).source;
     assert.ok(!['chatgpt','perplexity','claude','gemini','copilot'].includes(source),host);
+  }
+  for(const value of ['user@chatgpt.com','https://claude.ai@unrelated.test','unrelated.test/claude.ai','https://unrelated.test/?src=chatgpt.com','https://[invalid']){
+    assert.equal(sourceFor('?utm_source='+encodeURIComponent(value),'','https://critnetworking.com',APPROVED).source,'other');
+  }
+});
+
+test('AI landing on Raleigh network services carries only the normalized first touch to a quote',()=>{
+  const page='/network-services-raleigh', origin='https://critnetworking.com';
+  assert.equal(publicPage(page),page);
+  assert.equal(publicPage(page+'.html?token=private#details'),page);
+  const first=harness({id:'',url:origin+page+'.html?utm_source=chatgpt.com&token=private',referrer:'https://chatgpt.com/private'});
+  first.analytics.start();
+  const second=harness({id:'',session:first.session,url:origin+'/residential#quote',referrer:origin+page});
+  second.analytics.start();
+  assert.deepEqual(second.analytics.attribution(),{source:'chatgpt',medium:'referral',campaign:'',landing_page:page});
+  assert.doesNotMatch(JSON.stringify(first.session.snapshot()),/private|chatgpt\.com/);
+  assert.equal(first.scripts.length+second.scripts.length,0);
+  second.analytics.setConsent(false);
+  const denied=harness({url:origin+page+'?utm_source=claude',preferences:second.preferences,session:first.session});
+  denied.analytics.start();
+  assert.equal(denied.analytics.attribution(),null);
+  assert.deepEqual(first.session.snapshot(),[]);
+  for(const navigator of [{doNotTrack:'1'},{globalPrivacyControl:true}]){
+    const h=harness({navigator,url:origin+page,referrer:'https://gemini.google.com/'});
+    h.analytics.start();
+    assert.equal(h.analytics.attribution(),null);
+    assert.deepEqual(h.session.snapshot(),[]);
   }
 });
 
