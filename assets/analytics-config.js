@@ -7,5 +7,5 @@ window.CritAnalyticsConfig = Object.freeze({
   promptForConsent: true,
   // Add only approved, non-personal campaign labels used in your marketing.
   // Unlisted utm_campaign values are discarded instead of sent to Analytics.
-  allowedCampaigns: ['google-business-profile', 'wake-contractors', 'business-cards', 'referral-partners'],
+  allowedCampaigns: ['google-business-profile', 'wake-contractors', 'business-cards', 'referral-partners', 'home-networking', 'residential'],
 });

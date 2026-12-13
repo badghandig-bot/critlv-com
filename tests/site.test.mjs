@@ -9,6 +9,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const ORIGIN = 'https://critnetworking.com';
 const SERVICES = [
+  '/residential',
+  '/ethernet-installation-raleigh',
+  '/home-wifi-installation',
+  '/gaming-network-installation',
+  '/security-camera-installation',
+  '/starlink-installation',
+  '/home-office-networking',
+
   '/structured-cabling-raleigh',
   '/security-camera-installation-raleigh',
   '/wifi-access-point-installation-raleigh',
@@ -291,5 +299,39 @@ test('both quote pages keep the existing FieldOps endpoint and a single shared s
       `${route}: load the shared quote handler exactly once`);
     assert.doesNotMatch(html, /fetch\(\s*["']https:\/\/app\.critlv\.com\/api\/leads["']/,
       `${route}: an old inline submit handler must not make duplicate quote requests`);
+  }
+});
+
+const residential = {
+  '/residential':'', '/ethernet-installation-raleigh':'ethernet','/home-wifi-installation':'wifi',
+  '/gaming-network-installation':'gaming','/security-camera-installation':'cameras',
+  '/starlink-installation':'starlink','/home-office-networking':'office'
+};
+
+test('home and residential hub link to all six services without executing scripts', () => {
+  for (const route of Object.keys(residential)) {
+    for (const source of ['/', '/residential']) {
+      if (source!==route) assert.ok(tags(visibleMarkup(page(source)),'a').some(tag=>attribute(tag,'href')===route),source+' -> '+route);
+    }
+    assert.match(read('_redirects'),new RegExp(route+'\\.html '+route+' 301'));
+  }
+});
+
+test('each short form uses the intended service and submits only to the FieldOps lead endpoint',()=>{
+  for (const [route,key] of Object.entries(residential)) {
+    const html=visibleMarkup(page(route));
+    const forms=tags(html,'form');
+    assert.equal(forms.length,1);
+    assert.equal(attribute(forms[0],'action'),'https://app.critlv.com/api/leads');
+    assert.equal(attribute(forms[0],'method'),'post');
+    assert.equal(attribute(forms[0],'enctype'),'multipart/form-data');
+    for (const name of ['name','email','phone','projectPostalCode','service','availability']) {
+      const field=tags(html,'(?:input|select)').find(t=>attribute(t,'name')===name);
+      assert.match(field,/\brequired\b/);
+    }
+    assert.match(html,/<input id="images" type="file"[^>]+multiple>/);
+    assert.deepEqual(tags(html,'option').filter(tag=>/\bselected\b/.test(tag)).map(tag=>attribute(tag,'value')),[key]);
+    assert.equal(tags(page(route),'script').filter(tag=>attribute(tag,'src')==='/assets/residential.js').length,1);
+    assert.equal(tags(html,'details').length>=2,true);
   }
 });

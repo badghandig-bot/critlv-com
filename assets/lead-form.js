@@ -129,6 +129,13 @@
       try {
         const automatic = window.CritAnalytics && window.CritAnalytics.attributionText();
         if (automatic) sourceLines.push(automatic);
+        const first = window.CritAnalytics?.attribution?.();
+        if (first) {
+          payload.utmSource = first.source;
+          payload.utmMedium = first.medium;
+          if (first.campaign) payload.utmCampaign = first.campaign;
+          payload.landingPage = first.landing_page;
+        }
       } catch (_) { /* Optional analytics must never interrupt a quote. */ }
       if (sourceLines.length) payload.description = [payload.description, sourceLines.join('\n')].filter(Boolean).join('\n\n');
       safeAnalytics('track', 'quote_submit');

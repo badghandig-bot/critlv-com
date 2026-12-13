@@ -26,13 +26,13 @@ The generated output contains 301 redirects from legacy `.html` URLs to their cl
 4. Rebuild and deploy. Allow optional analytics in a controlled public-site visit, then check GA4 Realtime/DebugView for the clean page/event. Mark `generate_lead` as a key event. Do not create a real lead just to test tracking unless the owner asks for that operational test; mocked tests cover success and failure paths.
 5. Use Acquisition for traffic sources and Engagement/Events for intent actions. Phone/email clicks are intent, not proof a conversation occurred. This release does not measure booked revenue or completed calls.
 
-Coarse first-party source context already accompanies an operational quote when the visitor has not opted out; the explicit “How did you hear about CRIT?” answer is kept distinct. No new database or fake dashboard totals were added.
+Coarse first-party source context already accompanies an operational quote when the visitor has not opted out; the explicit “How did you hear about CRIT?” answer is kept distinct. Photo storage is in FieldOps. Validate the FieldOps residential intake release before publishing these forms.
 
 ## Search Console activation
 
 A URL-prefix property for `https://critnetworking.com/` was prepared under the signed-in `critnetworking@gmail.com` account. The new homepage contains the exact public HTML verification tag returned by that property. It remains **unverified until the tag is published and Google verifies it**. Keep the pre-existing verification file too, to preserve any other authorized owner.
 
-After publication, use HTML-tag verification in the prepared property, then submit `https://critnetworking.com/sitemap.xml`. Confirm the seven canonical URLs are reachable. Search Console provides Google search impressions, clicks, queries and CTR; GA4 covers opted-in activity after arrival. Neither code deployment nor sitemap submission guarantees indexing or traffic.
+After publication, use HTML-tag verification in the prepared property, then submit `https://critnetworking.com/sitemap.xml`. Confirm the fourteen canonical URLs are reachable. Search Console provides Google search impressions, clicks, queries and CTR; GA4 covers opted-in activity after arrival. Neither code deployment nor sitemap submission guarantees indexing or traffic.
 
 ## Verification performed in source
 

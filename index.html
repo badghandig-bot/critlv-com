@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Raleigh Low-Voltage Installation | CRIT Networking</title>
-<meta name="description" content="Structured cabling, security cameras, Wi-Fi access points and network racks for Raleigh and Wake County businesses and homes. Request a CRIT Networking site walk."/>
+<title>Raleigh Cabling, Wi-Fi &amp; Home Networking | CRIT Networking</title>
+<meta name="description" content="CRIT installs Ethernet wall jacks, Wi-Fi, cameras and structured cabling for homes and businesses in Raleigh and Wake County. Request a quote online."/>
 <link rel="canonical" href="https://critnetworking.com/"/>
 <meta name="google-site-verification" content="zAmqBEgHtCz9tsFbETV4hLjsPDHeuKJ66O9dun2leNQ"/>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" sizes="any"/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="Raleigh Low-Voltage Installation | CRIT Networking"/>
+<meta property="og:title" content="Raleigh Cabling, Wi-Fi &amp; Home Networking | CRIT Networking"/>
 <meta property="og:description" content="Structured cabling, security cameras, Wi-Fi access points and network racks in Raleigh and Wake County. Tell us about your project."/>
 <meta property="og:url" content="https://critnetworking.com/"/>
 <meta property="og:site_name" content="CRIT Networking"/>
@@ -140,6 +140,62 @@
           "name": "Low-voltage service and repair",
           "description": "Troubleshooting and repair for existing cabling, camera and network infrastructure."
         }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Residential networking",
+          "url": "https://critnetworking.com/residential"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Home Ethernet installation",
+          "url": "https://critnetworking.com/ethernet-installation-raleigh"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Home Wi-Fi installation",
+          "url": "https://critnetworking.com/home-wifi-installation"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Gaming network installation",
+          "url": "https://critnetworking.com/gaming-network-installation"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Home camera installation",
+          "url": "https://critnetworking.com/security-camera-installation"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Starlink setup",
+          "url": "https://critnetworking.com/starlink-installation"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Home office networking",
+          "url": "https://critnetworking.com/home-office-networking"
+        }
       }
     ]
   },
@@ -221,7 +277,7 @@ p { margin: 0; }
 .brand-mark svg { width: 100%; height: 100%; display: block; }
 .brand-text { font-size: 16px; }
 .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-3); letter-spacing: 0.16em; text-transform: uppercase; }
-.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links { display: flex; gap: clamp(12px,1.6vw,25px); align-items: center; }
 .nav-links a { font-size: 14px; color: var(--ink-2); transition: color .15s; position: relative; }
 .nav-links a:hover { color: var(--ink); }
 .nav-links a.active { color: var(--cyan); }
@@ -402,7 +458,7 @@ footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 64
   body.nav-open .nav-links {
     display: flex;
     position: fixed;
-    top: 72px; left: 0; right: 0;
+    top: 72px; left: 0; right: 0; max-height: calc(100dvh - 72px); overflow-y:auto;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -446,6 +502,21 @@ footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 64
   .ticker-track { animation: none; }
   .pill .dot { animation: none; }
 }
+ 
+.quick-quote{color:var(--cyan);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.hero-ctas .btn{font-weight:600}
+@media(max-width:480px){.hero-ctas .btn{padding:12px 14px;font-size:14px}}
+.hero-ctas .quick-quote{flex-basis:100%;margin-top:8px}
+.hero h1{font-size:clamp(43px,5.4vw,78px);text-wrap:balance}
+.home-band{padding:48px 0;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.home-band .container{display:grid;grid-template-columns:1fr 2.2fr;gap:28px;align-items:center}
+.home-band h2{font-size:clamp(25px,2.25vw,34px);margin:0 0 12px}
+.home-band nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 20px}
+.home-band nav a{border-bottom:1px solid var(--line-strong);padding:9px 0;font-size:15px}
+.home-band nav a:hover{color:var(--cyan)}
+@media(max-width:1040px){.home-band .container{grid-template-columns:1fr}}
+@media(max-width:680px){.home-band nav{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.home-band nav{grid-template-columns:1fr}}
 </style>
 <script defer src="/assets/lead-form.js"></script>
 <script defer src="/assets/analytics-config.js"></script>
@@ -480,7 +551,7 @@ footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 64
     </a>
     <div class="nav-links">
       <a href="#services">Services</a>
-      <a href="#process">Process</a>
+      <a href="/residential" style="color:var(--cyan)">Residential</a>
       <a href="#industries">Industries</a>
       <a href="#projects">Projects</a>
       <a href="/what-we-offer">What We Offer</a>
@@ -536,9 +607,9 @@ footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 64
   </svg>
   <div class="container hero-grid">
     <div>
-      <span class="pill"><span class="dot"></span>Ask about install availability</span>
+      <span class="pill"><span class="dot"></span>Raleigh &amp; Wake County, NC</span>
       <h1 style="margin-top: 24px;">
-        Low&#8209;voltage <em>installation</em><br/>in Raleigh, NC.
+        <em>Networking</em> for homes &amp; businesses.
       </h1>
       <div style="margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap;">
         <span>Networking</span><span aria-hidden="true" style="opacity:.3;">·</span>
@@ -547,14 +618,15 @@ footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 64
         <span>AV</span>
       </div>
       <p class="hero-sub" style="margin-top: 18px;">
-        Structured cabling, IP security cameras, Wi-Fi access points, smart-home and AV installation for Raleigh, Wake County and the Triangle. Commercial projects and residential cable runs, scoped to your space.
+        Need one Ethernet jack upstairs or a full office wired? Our Raleigh team installs, labels and tests Cat6 cabling, Wi-Fi access points and camera systems across Wake County.
       </p>
       <div class="hero-ctas">
-        <a href="#contact" class="btn btn-primary">
-          Request a site walk
+        <a href="/residential#contact" class="btn btn-primary">
+          Home quote
           <svg class="arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8 H13 M9 4 L13 8 L9 12"/></svg>
         </a>
-        <a href="#services" class="btn btn-ghost">See capabilities</a>
+        <a href="#contact" class="btn btn-ghost">Commercial quote</a>
+        <a href="/residential" class="quick-quote">Explore residential services &rarr;</a>
       </div>
       <div class="hero-meta">
         <div class="hero-meta-item">
@@ -597,6 +669,21 @@ footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 64
   </div>
 </div>
 
+<section class="home-band" aria-labelledby="home-links-title">
+  <div class="container">
+    <div><h2 id="home-links-title">Need help at home?</h2>
+      <a class="quick-quote" href="/residential#contact">Request a residential quote &rarr;</a>
+    </div>
+    <nav aria-label="Home services">
+      <a href="/ethernet-installation-raleigh">Ethernet installation</a>
+      <a href="/home-wifi-installation">Home Wi-Fi</a>
+      <a href="/gaming-network-installation">Gaming networks</a>
+      <a href="/security-camera-installation">Home security cameras</a>
+      <a href="/starlink-installation">Starlink setup</a>
+      <a href="/home-office-networking">Home office networking</a>
+    </nav>
+  </div>
+</section>
 <!-- ============ SERVICES ============ -->
 <section class="section" id="services">
   <div class="container">
@@ -605,7 +692,7 @@ footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 64
         <span class="eyebrow">Capabilities / 01</span>
         <h2 style="margin-top: 16px;">Low voltage, end&#8209;to&#8209;end.</h2>
       </div>
-      <p>From a single conference room to a full facility &mdash; design, install, verify, document and support. One vendor. One number to call.</p>
+      <p>From a single room to a full facility &mdash; design, install, verify, document and support. One vendor. One number to call.</p>
     </div>
     <div class="services-grid">
 
@@ -857,7 +944,7 @@ footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 64
         <div class="ind-meta">GUEST + BOH</div>
       </a>
 
-      <a class="industry" href="#contact" data-industry="residential">
+      <a class="industry" href="/residential">
         <div class="industry-icon">
           <svg viewBox="0 0 28 28" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.3">
             <path d="M4 13 L14 5 L24 13"/>
@@ -866,7 +953,7 @@ footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 64
           </svg>
         </div>
         <h4>Residential</h4>
-        <div class="ind-meta">NEW BUILD + RETROFIT</div>
+        <div class="ind-meta">HOME NETWORKING</div>
       </a>
 
     </div>
@@ -991,10 +1078,11 @@ footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 64
 <!-- ============ CONTACT ============ -->
 <section class="cta" id="contact">
   <div class="container">
+    <div style="padding-bottom:26px;font-size:17px"><a href="/residential#contact" style="color:var(--cyan);text-decoration:underline;text-underline-offset:4px">Home project? Use the short form to add photos and availability &rarr;</a></div>
     <div class="cta-inner">
       <div>
         <span class="eyebrow">Get in touch / 06</span>
-        <h2 style="margin-top: 18px; margin-bottom: 22px;">Got a building, a deadline, and a stack of low-voltage scope?</h2>
+        <h2 style="margin-top: 18px; margin-bottom: 22px;">Request a project quote</h2>
         <p style="color: var(--ink-2); font-size: 17px; max-width: 540px; margin-bottom: 36px;">
           Send us your floorplan, site address, and target date. We will review the scope and confirm the next available site walk.
         </p>
@@ -1337,6 +1425,7 @@ footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 64
       </div>
       <div class="footer-col">
         <h5>Services</h5>
+        <a href="/residential">Home Networking</a>
         <a href="/structured-cabling-raleigh">Structured Cabling</a>
         <a href="/security-camera-installation-raleigh">Security Cameras</a>
         <a href="/wifi-access-point-installation-raleigh">Wi-Fi &amp; Access Points</a>

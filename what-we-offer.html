@@ -117,7 +117,7 @@ p { margin: 0; }
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links { display: flex; gap: clamp(12px,1.6vw,25px); align-items: center; }
 .nav-links a {
   font-size: 14px;
   color: var(--ink-2);
@@ -668,7 +668,7 @@ footer {
   body.nav-open .nav-links {
     display: flex;
     position: fixed;
-    top: 72px; left: 0; right: 0;
+    top: 72px; left: 0; right: 0; max-height: calc(100dvh - 72px); overflow-y:auto;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -746,10 +746,8 @@ footer {
       </div>
     </a>
     <div class="nav-links">
-      <a href="/structured-cabling-raleigh">Structured Cabling</a>
-        <a href="/security-camera-installation-raleigh">Security Cameras</a>
-        <a href="/wifi-access-point-installation-raleigh">Wi-Fi &amp; Access Points</a>
-        <a href="/network-rack-installation-raleigh">Network Closets &amp; Racks</a>
+      <a href="/residential" style="color:var(--cyan)">Residential</a>
+      <a href="/#services">Services</a>
       <a href="/#process">Process</a>
       <a href="/#projects">Projects</a>
       <a href="/what-we-offer" class="active">What We Offer</a>
@@ -817,6 +815,7 @@ footer {
     <span class="pill"><span class="dot"></span>Reference Build · Anatomy of an Install</span>
     <h1>What a CRIT install <em>actually</em> looks like.</h1>
     <p>From a single tenant fit-up to a multi-building campus &mdash; here is the full breakdown of packages, the reference floorplan, the coverage layers, the timeline and the documentation you walk away with.</p>
+    <a class="btn btn-primary" style="margin-top:18px" href="/residential">Explore home networking &rarr;</a>
   </div>
 </section>
 
@@ -1231,12 +1230,13 @@ footer {
 <!-- ============ CONTACT ============ -->
 <section class="cta" id="contact">
   <div class="container">
+    <div style="padding-bottom:26px;font-size:17px"><a href="/residential#contact" style="color:var(--cyan);text-decoration:underline;text-underline-offset:4px">Home project? Use the short form to add photos and availability &rarr;</a></div>
     <div class="cta-inner">
       <div>
         <span class="eyebrow">Get in touch / 06</span>
-        <h2 style="margin-top: 18px; margin-bottom: 22px;">Got a building, a deadline, and a stack of low-voltage scope?</h2>
+        <h2 style="margin-top: 18px; margin-bottom: 22px;">Request a project quote</h2>
         <p style="color: var(--ink-2); font-size: 17px; max-width: 540px; margin-bottom: 36px;">
-          Send us the floorplan and a date. We will walk the site this week and have a real number on your desk by next.
+          Share the site, work needed and target date. We’ll follow up to arrange a site walk if needed.
         </p>
         <div class="cta-card" style="max-width: 480px;">
           <div class="cta-card-row">

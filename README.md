@@ -4,10 +4,16 @@ Public domain: **https://critnetworking.com/**. Source repository: **badghandig-
 
 This is the public marketing website. Quote requests continue to use the existing `https://app.critlv.com/api/leads` service. The employee/client FieldOps application is a separate project.
 
+## Residential requests
+
+Run `npm run build` to render the residential hub and six service pages from scripts/residential.mjs and scripts/render-home.mjs. The pages are fully readable before JavaScript runs. The home form posts multipart data to FieldOps and shows a receipt only after HTTP 201 and a saved ID. It supports up to three optional pictures, re-encoded before upload. FieldOps validates, strips metadata and stores photos privately. Website leads enter the admin Leads queue. Convert a residential lead to a client to prepare a work order and confirm the service address and schedule.
+
+The public, noindex FieldOps link is https://app.critlv.com/residential-quote. Regenerate that self-contained form with `node scripts/share-form.mjs ../fieldops/app/residential-quote/quote.generated.ts` when both repositories are checked out side by side and the form changes.
+
 ## SEO and lead reporting update
 
 - Four original service pages for Raleigh and Wake County: structured cabling, security cameras, Wi-Fi/access points, and network racks/closets.
-- Crawlable navigation, unique metadata, extensionless canonical URLs, truthful structured data, and a seven-page sitemap.
+- Crawlable navigation, unique metadata, extensionless canonical URLs, truthful structured data, and a fourteen-page sitemap.
 - Updated homepage language reflecting owner-scoped, technician-installed and owner-reviewed projects.
 - Shared quote handling on the homepage and What We Offer, including service-page prefills, optional customer-reported source, and coarse first-touch source context.
 - Optional consented GA4 events for public page views, phone/email intent, quote interactions, and accepted quote requests. Failed or duplicate requests do not become extra leads.

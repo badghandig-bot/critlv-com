@@ -15,13 +15,21 @@
   var ATTRIBUTION_KEY='crit-attribution-v1', CONSENT_KEY='crit-analytics-consent-v1';
   var IDLE_MS=30*60*1000, MAX_SESSION_MS=24*60*60*1000, CONSENT_MS=180*24*60*60*1000;
   var EVENTS=['click_to_call','email_click','quote_start','quote_cta','quote_submit'];
-  var SOURCES=['direct','google','bing','duckduckgo','yahoo','brave','chatgpt','perplexity','claude','gemini','copilot','facebook','instagram','linkedin','yelp','hba','partner','newsletter','referral','other'];
+  var SOURCES=['direct','google','bing','duckduckgo','yahoo','brave','chatgpt','perplexity','claude','gemini','copilot','facebook','instagram','linkedin','nextdoor','craigslist','yelp','hba','partner','newsletter','referral','other'];
   var MEDIA=['direct','organic','cpc','paid_social','social','referral','email','offline','other'];
   var PAGES={
-    '/':'CRIT Networking | Raleigh Low-Voltage Contractor',
+    '/residential':'Home networking in Raleigh | CRIT Networking',
+    '/ethernet-installation-raleigh':'Ethernet installation in Raleigh | CRIT Networking',
+    '/home-wifi-installation':'Home Wi-Fi installation in Raleigh | CRIT Networking',
+    '/gaming-network-installation':'Gaming network in Raleigh | CRIT Networking',
+    '/security-camera-installation':'Home security cameras in Raleigh | CRIT Networking',
+    '/starlink-installation':'Starlink installation in Raleigh | CRIT Networking',
+    '/home-office-networking':'Home office networking in Raleigh | CRIT Networking',
+
+    '/':'Raleigh Cabling, Wi-Fi & Home Networking | CRIT Networking',
     '/what-we-offer':'Low-Voltage Services | CRIT Networking',
     '/structured-cabling-raleigh':'Structured Cabling in Raleigh | CRIT Networking',
-    '/security-camera-installation-raleigh':'Security Camera Installation in Raleigh | CRIT Networking',
+    '/security-camera-installation-raleigh':'Commercial Camera Installation in Raleigh | CRIT Networking',
     '/wifi-access-point-installation-raleigh':'Wi-Fi Access Point Installation in Raleigh | CRIT Networking',
     '/network-rack-installation-raleigh':'Network Rack Installation in Raleigh | CRIT Networking',
     '/careers':'Careers | CRIT Networking',
@@ -33,6 +41,7 @@
   function publicPage(value){
     try {
       var path=new URL(value,'https://critnetworking.com').pathname;
+      if(path.endsWith('.html') && Object.hasOwn(PAGES,path.slice(0,-5)))path=path.slice(0,-5);
       if(path==='/index.html')path='/';
       if(path==='/careers.html')path='/careers';
       if(path==='/what-we-offer.html')path='/what-we-offer';
@@ -59,12 +68,12 @@
             /(^|\.)bing\.com$/.test(host)?'bing':/(^|\.)duckduckgo\.com$/.test(host)?'duckduckgo':
             /(^|\.)search\.yahoo\.com$/.test(host)?'yahoo':/(^|\.)search\.brave\.com$/.test(host)?'brave':
             /(^|\.)facebook\.com$/.test(host)?'facebook':/(^|\.)instagram\.com$/.test(host)?'instagram':
-            /(^|\.)linkedin\.com$/.test(host)?'linkedin':/(^|\.)yelp\.com$/.test(host)?'yelp':'referral';
+            /(^|\.)linkedin\.com$/.test(host)?'linkedin':/(^|\.)nextdoor\.com$/.test(host)?'nextdoor':/(^|\.)craigslist\.org$/.test(host)?'craigslist':/(^|\.)yelp\.com$/.test(host)?'yelp':'referral';
         }
       }catch(_error){/* Unknown referrers are not stored. */}
     }
     medium=includes(['google','bing','duckduckgo','yahoo','brave'],source)?'organic':
-      includes(['facebook','instagram','linkedin'],source)?'social':source==='newsletter'?'email':source==='direct'?'direct':source==='other'?'other':'referral';
+      includes(['facebook','instagram','linkedin','nextdoor'],source)?'social':source==='newsletter'?'email':source==='direct'?'direct':source==='other'?'other':'referral';
     var suppliedMedium=(parameters.get('utm_medium') || '').toLowerCase();
     if(includes(MEDIA,suppliedMedium))medium=suppliedMedium;
     return {source:source,medium:medium,campaign:boundedCampaign(parameters.get('utm_campaign'),approvedCampaigns)};
@@ -254,7 +263,7 @@
       }
       return status();
     }
-    return {start:start,track:track,pageView:pageView,leadConfirmed:leadConfirmed,attributionText:attributionText,
+    return {start:start,track:track,pageView:pageView,leadConfirmed:leadConfirmed,attributionText:attributionText,attribution:attribution,
       setConsent:setConsent,status:status,openPreferences:openPreferences,showPrompt:showPrompt};
   }
   return {createAnalytics:createAnalytics,sourceFor:sourceFor,publicPage:publicPage,boundedCampaign:boundedCampaign,privacySignal:privacySignal};
